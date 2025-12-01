@@ -1,0 +1,454 @@
+/* ----------------- BASE STYLES ----------------- */
+:root {
+    --bg-1: #e9eefc;
+    --bg-2: #f6f8ff;
+    --accent: #5a77e5;
+    /* Primary Blue */
+    --accent-2: #4d6fe0;
+    /* Secondary Blue */
+    --muted: #6b7280;
+    --card: #ffffff;
+    --danger: #ef4444;
+    --success: #10b981;
+    --glass: rgba(255, 255, 255, 0.6);
+    --glow-color: rgba(90, 119, 229, 0.6);
+    /* Glow for VIP effect */
+}
+
+:root.dark {
+    --bg-1: #0f1724;
+    --bg-2: #071025;
+    --accent: #7b9cff;
+    --accent-2: #5f85ff;
+    --muted: #9aa6c0;
+    --card: #071127;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glow-color: rgba(123, 156, 255, 0.3);
+}
+
+/* Keyframes for Panel Shimmer Animation */
+@keyframes shimmer {
+    0% {
+        background-position: -400px 0;
+    }
+
+    100% {
+        background-position: 400px 0;
+    }
+}
+
+/* Keyframes for Panel Float/Perspective Animation */
+@keyframes float-perspective {
+    0%, 100% {
+        transform: perspective(1000px) rotateX(1deg) rotateY(-1deg);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    50% {
+        transform: perspective(1000px) rotateX(-1deg) rotateY(1deg);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, var(--bg-1), var(--bg-2));
+    transition: background .35s ease, color .35s ease;
+    color: var(--muted);
+    padding: 24px;
+}
+
+/* ----------------- CONTAINER (More Responsive Grid) ----------------- */
+.container {
+    width: 100%;
+    /* Use 100% width for better responsiveness */
+    max-width: 1000px;
+    /* Increased max-width */
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 10px 40px rgba(2, 6, 23, 0.12);
+    position: relative;
+    /* Updated Grid for better large screen layout */
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) 420px;
+    min-height: 580px;
+    /* Slightly taller */
+    transition: all .6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Smoother transition */
+}
+
+/* Grid state change for Signup/Login toggle */
+.container.active {
+    grid-template-columns: 420px minmax(300px, 1fr);
+}
+
+/* ----------------- FORMS ----------------- */
+.forms {
+    padding: 48px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .4s ease;
+    /* Fade effect for form content */
+}
+
+.container.active .forms.sign-in {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container:not(.active) .forms.sign-up {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 420px;
+}
+
+.form-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.form-head h1 {
+    font-size: 32px;
+    /* Slightly larger heading */
+    color: inherit;
+    /* Use inherited color */
+    transition: color .35s ease;
+}
+
+.small {
+    font-size: 13px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.input-group {
+    margin: 20px 0;
+    /* Slightly more margin */
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px;
+    /* Increased padding */
+    border-radius: 12px;
+    /* Slightly rounder */
+    border: 1px solid rgba(15, 23, 36, 0.1);
+    background: transparent;
+    font-size: 16px;
+    color: inherit;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+/* VIP Animation: Input Focus Glow */
+.input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--glow-color);
+    /* Added Glow */
+}
+
+.input.invalid {
+    border-color: var(--danger) !important;
+}
+
+.error-msg {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.success-msg {
+    color: var(--success);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.input-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+    transition: color .3s ease;
+}
+
+/* ----------------- BUTTONS (Animations) ----------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    /* Increased padding */
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow .35s ease;
+    /* Enhanced easing */
+    box-shadow: 0 8px 20px rgba(45, 63, 151, 0.2);
+    /* Initial shadow */
+}
+
+.btn:focus {
+    outline: 2px solid var(--glow-color);
+    /* Focus ring */
+    outline-offset: 2px;
+}
+
+/* Shimmer effect remains a good animation */
+.btn::before {
+    content: '';
+    position: absolute;
+    left: -120%;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    /* Stronger shimmer */
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+}
+
+.btn:hover::before {
+    left: 140%;
+}
+
+/* Animation: Hover effect with greater lift and pronounced shadow/glow */
+.btn:hover {
+    transform: translateY(-6px);
+    /* Greater lift */
+    box-shadow: 0 18px 40px var(--glow-color), 0 0 10px rgba(255, 255, 255, 0.5) inset;
+    /* Pronounced shadow/glow */
+}
+
+.btn.outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    padding: 12px 18px;
+    transition: background .3s ease, border-color .3s ease;
+}
+
+.btn.outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------- SOCIAL ICONS ----------------- */
+.socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    /* Slightly larger */
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.socials a:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ----------------- PANEL (Attractive Animated Side) ----------------- */
+.panel {
+    /* Attractive Animated Background for Panel */
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), #2a52be, #3d5eec);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite alternate;
+    /* Keyframe animation below */
+
+    color: #fff;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    border-radius: 24px;
+    /* Maintain container border radius */
+
+    /* Animation: 3D perspective and subtle float */
+    animation: float-perspective 10s ease-in-out infinite;
+    transition: all .6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+/* Keyframes for Animated Gradient Background */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animation: Inner Shimmer Effect (Adding a layer for the shimmer) */
+.panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 5s infinite;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.panel h2 {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+    z-index: 1;
+}
+
+.panel p {
+    opacity: 0.9;
+    max-width: 280px;
+    /* Slightly wider text area */
+    text-align: center;
+    z-index: 1;
+}
+
+.top-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.toggle-dark {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: color .3s ease;
+    font-size: 1rem;
+
+}
+
+.toggle-dark.light {
+    color: var(--muted);
+
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media (max-width: 992px) {
+
+    /* Tablet size adjustment */
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        min-height: auto;
+    }
+
+    .panel {
+        order: 2;
+        padding: 40px;
+        border-radius: 0 0 24px 24px;
+        /* Adjust border radius for mobile layout */
+        animation: none;
+        /* Disable 3D animation on smaller screens for performance/simplicity */
+    }
+
+    .panel::after {
+        animation: none;
+        /* Disable shimmer on smaller screens */
+        opacity: 0.1;
+    }
+
+    .forms {
+        padding: 40px;
+        order: 1;
+    }
+
+    /* Reset grid for active state on small screens */
+    .container.active {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    /* Mobile phone adjustment */
+    .forms {
+        padding: 24px;
+    }
+
+    .form-box {
+        max-width: 100%;
+    }
+
+    .panel {
+        padding: 24px;
+        gap: 12px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+
+    .toggle-dark {
+        background: transparent;
+        border: none;
+        color: rgba(107, 106, 106, 0.9);
+        cursor: pointer;
+        transition: color .3s ease;
+        font-size: 0.6rem;
+        margin-top: 0.4rem;
+        margin-right: 0.4em;
+    }
+}

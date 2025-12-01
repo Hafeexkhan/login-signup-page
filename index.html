@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration-Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="container" id="authContainer">
+
+    <!-- TOP ACTIONS -->
+    <div class="top-actions">
+      <button id="darkToggle" class="toggle-dark" title="Toggle dark mode" aria-pressed="false"><i class="fa-regular fa-moon"></i></button>
+      <button id="quickSwitch" class="toggle-dark light" title="Switch to Register">Register</button>
+    </div>
+
+    <!-- FORMS -->
+    <div class="forms">
+      <div class="form-box" id="loginBox">
+        <div>
+          <div class="form-head">
+            <h1><b>Welcome Back!</b></h1>
+            <div class="small muted">New here? <a href="#" id="showRegister">Create account</a></div>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="input-group">
+              <input class="input" id="loginEmail" type="email" placeholder="Email" required>
+              <i class="input-icon fa-regular fa-envelope"></i>
+              <div class="error-msg" data-for="loginEmail"></div>
+            </div>
+
+            <div class="input-group">
+              <input class="input" id="loginPass" type="password" placeholder="Password" required minlength="6">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <div class="error-msg" data-for="loginPass"></div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px">
+              <label class="small muted"><input type="checkbox" id="remember"> Remember me</label>
+              <a href="#" class="small muted">Forgot?</a>
+            </div>
+
+            <div style="margin-top:18px">
+              <button class="btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+              <div class="success-msg" id="loginSuccess" style="display:none">Login successful — welcome!</div>
+            </div>
+
+            <div class="socials" style="margin-top:18px">
+              <a href="#" title="Login with Google"><i class="fa-brands fa-google"></i></a>
+              <a href="#" title="Login with Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" title="Login with Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="form-box" id="registerBox" style="display:none">
+        <div>
+          <div class="form-head">
+            <h1>Create Account</h1>
+            <div class="small muted">Already have an account? <a href="#" id="showLogin">Login</a></div>
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="input-group">
+              <input class="input" id="regName" type="text" placeholder="Full name" required>
+              <i class="input-icon fa-regular fa-user"></i>
+              <div class="error-msg" data-for="regName"></div>
+            </div>
+
+            <div class="input-group">
+              <input class="input" id="regEmail" type="email" placeholder="Email" required>
+              <i class="input-icon fa-regular fa-envelope"></i>
+              <div class="error-msg" data-for="regEmail"></div>
+            </div>
+
+            <div class="input-group">
+              <input class="input" id="regPass" type="password" placeholder="Password (min 6 chars)" required minlength="6">
+              <i class="input-icon fa-solid fa-lock"></i>
+              <div class="error-msg" data-for="regPass"></div>
+            </div>
+
+            <div style="margin-top:18px">
+              <button class="btn" type="submit"><i class="fa-solid fa-user-plus"></i> Create</button>
+              <div class="success-msg" id="regSuccess" style="display:none">Account created successfully!</div>
+            </div>
+
+            <div class="socials" style="margin-top:18px">
+              <a href="#" title="Sign up with Google"><i class="fa-brands fa-google"></i></a>
+              <a href="#" title="Sign up with Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PANEL -->
+    <div class="panel" id="panelArea">
+      <div style="position:absolute;top:90px;left:86px;opacity:0.12;font-weight:800;font-size:64px">Hafeex</div>
+      <h2>login / Signup</h2>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aperiam consequatur assumenda harum magni accusamus odit ea veritatis officia perferendis pariatur?</p>
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <button class="btn outline" id="panelAction">Get Started</button>
+        <button class="btn" id="panelSecondary">Learn</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
